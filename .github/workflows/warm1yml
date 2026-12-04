@@ -1,0 +1,21 @@
+name: Warm Cache Site2
+
+on:
+  workflow_dispatch:
+ 
+
+concurrency:
+  group: warm-cache-site2
+  cancel-in-progress: false
+
+jobs:
+  run-cache-warmer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: node warm.js
